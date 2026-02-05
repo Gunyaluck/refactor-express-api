@@ -1,0 +1,25 @@
+import express from "express";
+import ProductValidation from "../middlewares/productValidation.js";
+import ProductController from "../controllers/productController.js";
+
+const productRouter = express.Router();
+
+productRouter.get("/", ProductController.getAllProducts);
+
+productRouter.get("/:id", ProductController.getProductById);
+
+productRouter.post(
+  "/",
+  ProductValidation.validateProduct,
+  ProductController.createProduct
+);
+
+productRouter.put(
+  "/:id",
+  ProductValidation.validateProduct,
+  ProductController.updateProduct
+);
+
+productRouter.delete("/:id", ProductController.deleteProduct);
+
+export default productRouter;
